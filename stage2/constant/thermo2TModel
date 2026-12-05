@@ -1,0 +1,15 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermo2TModel; }
+
+// Generic pair-dependent MW estimate, not fitted H2-air collision data.
+// fullCoeffsForm=false computes A,B from each reduced mass and first mode.
+thermalRelaxationModels {
+ VT { relaxationType LandauTellerVT; model MillikanWhite; fullCoeffsForm off; overwriteDefault on; speciesDependent off; collidingPair off; }
+ VV { relaxationType noVVEnergyTransfer; model Knab; overwriteDefault off; speciesDependent off; collidingPair off; }
+ he { relaxationType noHEEnergyTransfer; }
+ eV { relaxationType noeVEnergyTransfer; model BourdonVervisch; overwriteDefault off; speciesDependent off; }
+}
+MillikanWhiteCoefficients { allSpecies { preAij 1.16e-3; preMij 0.015; offset 18.42; } }
+KnabCoefficients { allSpecies { P21 0.01; sigma12 1.5e-18; } }
+
+wu2025ModeResolvedVT true;
+wu2025H2OPhysicalModes (2 1 3);

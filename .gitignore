@@ -1,0 +1,31 @@
+# Local OpenFOAM / HyStrath runtime (large, platform-specific binaries)
+/.openfoam/
+
+# Local simulation runs, reference fields, logs, plots and reports
+/runs/
+
+# OpenFOAM build products
+lnInclude/
+linux64GccDPInt32Opt/
+linux64GccDPInt64Opt/
+platforms/
+Make/linux*/
+
+# Runtime-generated files
+*.log
+case.foam
+postProcessing/
+processor*/
+dynamicCode/
+
+# Python / editor / OS cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

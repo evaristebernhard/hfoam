@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.C text eol=lf
+*.H text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.dict text eol=lf
+*.foam text eol=lf

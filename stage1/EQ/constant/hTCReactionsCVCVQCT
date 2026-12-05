@@ -1,0 +1,201 @@
+FoamFile { version 2.0; format ascii; class dictionary; object hTCReactionsCVCVQCT; }
+// User Table A-1: Wilson corrected Jachimowski-1988; SI kmol/m3.
+species (H2 H O2 O OH H2O HO2 H2O2 N2);
+reactions {
+hfoamR01 {
+type reversibleArrheniusReaction;
+reaction "H2 + O2 = H + HO2";
+controlT transrotational;
+A 100000000000;
+beta 0;
+Ta 28180.293875930885;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR02 {
+type reversibleArrheniusReaction;
+reaction "H + O2 = O + OH";
+controlT transrotational;
+A 260000000000;
+beta 0;
+Ta 8454.088162779266;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR03 {
+type reversibleArrheniusReaction;
+reaction "H2 + O = H + OH";
+controlT transrotational;
+A 18000000;
+beta 1;
+Ta 4478.6538481390153;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR04 {
+type reversibleArrheniusReaction;
+reaction "H2 + OH = H + H2O";
+controlT transrotational;
+A 22000000000;
+beta 0;
+Ta 2591.580597518644;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR05 {
+type reversibleArrheniusReaction;
+reaction "2OH = O + H2O";
+controlT transrotational;
+A 6300000000;
+beta 0;
+Ta 548.50929151365472;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR06 {
+type reversiblethirdBodyArrheniusReaction;
+reaction "H + OH = H2O";
+controlT transrotational;
+A 22000000000000000;
+beta -2;
+Ta 0;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+coeffs ((H2 1) (H 1) (O2 1) (O 1) (OH 1) (H2O 6) (HO2 1) (H2O2 1) (N2 1));
+}
+hfoamR07 {
+type reversiblethirdBodyArrheniusReaction;
+reaction "2H = H2";
+controlT transrotational;
+A 640000000000;
+beta -1;
+Ta 0;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+coeffs ((H2 2) (H 1) (O2 1) (O 1) (OH 1) (H2O 6) (HO2 1) (H2O2 1) (N2 1));
+}
+hfoamR08 {
+type reversiblethirdBodyArrheniusReaction;
+reaction "H + O = OH";
+controlT transrotational;
+A 60000000000;
+beta -0.59999999999999998;
+Ta 0;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+coeffs ((H2 1) (H 1) (O2 1) (O 1) (OH 1) (H2O 5) (HO2 1) (H2O2 1) (N2 1));
+}
+hfoamR09 {
+type reversiblethirdBodyArrheniusReaction;
+reaction "H + O2 = HO2";
+controlT transrotational;
+A 2100000000;
+beta 0;
+Ta -503.21953349876577;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+coeffs ((H2 2) (H 1) (O2 1) (O 1) (OH 1) (H2O 16) (HO2 1) (H2O2 1) (N2 1));
+}
+hfoamR10 {
+type reversibleArrheniusReaction;
+reaction "H + HO2 = 2OH";
+controlT transrotational;
+A 140000000000;
+beta 0;
+Ta 543.47709617866701;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR11 {
+type reversibleArrheniusReaction;
+reaction "H + HO2 = O + H2O";
+controlT transrotational;
+A 10000000000;
+beta 0;
+Ta 543.47709617866701;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR12 {
+type reversibleArrheniusReaction;
+reaction "O + HO2 = O2 + OH";
+controlT transrotational;
+A 15000000000;
+beta 0;
+Ta 478.05855682382747;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR13 {
+type reversibleArrheniusReaction;
+reaction "OH + HO2 = O2 + H2O";
+controlT transrotational;
+A 8000000000;
+beta 0;
+Ta 0;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR14 {
+type reversibleArrheniusReaction;
+reaction "2HO2 = O2 + H2O2";
+controlT transrotational;
+A 2000000000;
+beta 0;
+Ta 0;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR15 {
+type reversibleArrheniusReaction;
+reaction "H + H2O2 = H2 + HO2";
+controlT transrotational;
+A 1400000000;
+beta 0;
+Ta 1811.5903205955569;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR16 {
+type reversibleArrheniusReaction;
+reaction "O + H2O2 = OH + HO2";
+controlT transrotational;
+A 14000000000;
+beta 0;
+Ta 3220.6050143921011;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR17 {
+type reversibleArrheniusReaction;
+reaction "OH + H2O2 = H2O + HO2";
+controlT transrotational;
+A 6100000000;
+beta 0;
+Ta 719.60393290323509;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+}
+hfoamR18 {
+type reversiblethirdBodyArrheniusReaction;
+reaction "H2O2 = 2OH";
+controlT transrotational;
+A 120000000000000;
+beta 0;
+Ta 22896.488774193844;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+coeffs ((H2 1) (H 1) (O2 1) (O 1) (OH 1) (H2O 15) (HO2 1) (H2O2 1) (N2 1));
+}
+hfoamR19 {
+type reversiblethirdBodyArrheniusReaction;
+reaction "2O = O2";
+controlT transrotational;
+A 60000000;
+beta 0;
+Ta -905.79516029777847;
+ni (1e10 1e40);
+A0 (0 0); A1 (0 0); A2 (0 0); A3 (0 0); A4 (0 0);
+coeffs ((H2 1) (H 1) (O2 1) (O 1) (OH 1) (H2O 1) (HO2 1) (H2O2 1) (N2 1));
+}
+}

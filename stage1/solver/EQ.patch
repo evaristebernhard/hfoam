@@ -1,0 +1,49 @@
+--- a/strathChemistryModel/chemistryModel/chemistry2Model/chemistry2Model.C
++++ b/strathChemistryModel/chemistryModel/chemistry2Model/chemistry2Model.C
+@@ -2065,11 +2065,16 @@
+     }
+     const dictionary& td = this->thermo();
+     const word solver(this->subDict("chemistryType").lookup("chemistrySolver"));
++    const bool singleT = td.lookupOrDefault<Switch>("downgradeToSingleTemperature", false);
++    const bool commonTv = td.lookupOrDefault<Switch>("downgradeToSingleTv", false);
++    // Native rho2ReactionThermo::TEs uses complete sensible energy and Cv.
++    // EQ skips the separate ev equation. The common-Tv flag must be false:
++    // its native field path otherwise retains hevel before the EQ accumulation.
+     if (nSpecie_ != hfoam_noneq::species_count
+       || nReaction_ != hfoam_noneq::reaction_count
+       || solver != "Euler2Implicit"
+-      || !td.lookupOrDefault<Switch>("downgradeToSingleTv", false)
+-      || td.lookupOrDefault<Switch>("downgradeToSingleTemperature", false)
++      || (!singleT && !commonTv)
++      || (singleT && (commonTv || hfoamRateMode_ != "thermal"))
+       || word(opts.lookup("thermoModel")) != "RRHO300"
+       || this->ScvModel_ != "nonPreferential"
+       || (hfoamRateMode_ != "nonequilibrium" && hfoamRateMode_ != "thermal")
+@@ -2077,9 +2082,10 @@
+       || this->modifiedTemperature())
+     {
+         FatalErrorIn("hfoamValidate")
+-            << "CVCVQCT requires the generated 9/19 RRHO300 chemistry, common Tv, "
++            << "CVCVQCT requires the generated 9/19 RRHO300 chemistry, "
+             << "Euler2Implicit, nonPreferential source, no modifiedTemperature; "
+-            << "rateMode=nonequilibrium|thermal; qctFit=paperPiecewise|broadFit"
++            << "2T requires commonTv; true EQ requires singleTemperature=true, "
++            << "singleTv=false, rateMode=thermal; qctFit=paperPiecewise|broadFit"
+             << exit(FatalError);
+     }
+     for (label i = 0; i < nSpecie_; ++i)
+@@ -2122,6 +2128,14 @@
+         if (mag(mass)>1e-10)
+             FatalErrorIn("hfoamValidate") << "Inconsistent molecular weights at reaction " << ri+1 << exit(FatalError);
+     }
++    if (singleT)
++    {
++        // Chemical energy is handled by Sh and the total sensible-energy PDE.
++        // There is no independent vibrational-energy source in EQ.
++        computeVESourceTerm_ = false;
++        Info<< "HFOAM_CVCVQCT_SINGLE_T_EQ fullCv=true separateEv=false "
++            << "rateMode=thermal commonTv=false" << endl;
++    }
+     Info<< "HFOAM_CVCVQCT_ENABLED rates=" << hfoamRateMode_
+         << " qctFit=" << hfoamQctFit_ << " thermo=RRHO300"
+         << " source=nonPreferential Rkmol="

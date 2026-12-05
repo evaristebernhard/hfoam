@@ -1,0 +1,40 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class dictionary;
+ object controlDict;
+}
+
+application                     hy2Foam;
+
+// 从下面的 startTime 开始，startTime 为 0 时读取 0/。
+startFrom                       startTime;
+startTime                       0;
+stopAt                          endTime;
+
+// 终止时间，单位 s。正式算例为 15 μs，试跑可填 2.5e-7。
+endTime                         1.4999999999999999e-05;
+// 固定时间步长，单位 s。当前为 2 ns。
+deltaT                          2.0000000000000001e-09;
+
+writeControl                    adjustableRunTime;
+// 保存间隔，单位 s。每 0.25 μs 写一个时间目录。
+writeInterval                   2.4999999999999999e-07;
+purgeWrite                      0;
+writeFormat                     ascii;
+writePrecision                  14;
+writeCompression                off;
+timeFormat                      general;
+timePrecision                   14;
+runTimeModifiable               true;
+
+// 额外写出能量场和源项场，供对比使用。
+writeEnergyFields               true;
+writeSourceFields               true;
+
+adjustTimeStep                  no;
+maxCo                           0.25;
+maxDeltaT                       2.0000000000000001e-09;
+libs                            ("libstrathFiniteVolume.so");
+vibrationalEnergyReconstruction ev;

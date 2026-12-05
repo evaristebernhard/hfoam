@@ -1,0 +1,247 @@
+// Calibrated H2-air RRHO thermodynamic data, Tref=300 K.
+// Chemistry bridge evaluates per-species entropy; native DEM::s is not used for Kc.
+FoamFile { version 2.0; format ascii; class dictionary; object thermoH2AirRRHO; }
+
+H2
+{
+    specie
+    {
+        molWeight 2.0158800000000001;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 216173532.15469173;
+        omega 0.74; // unused by selected transport
+        noVibTemp 1;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1 1 0 0 -1043.5822126296093 15.738682671486892 );
+        vibrationalList ( 1 6215 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+H
+{
+    specie
+    {
+        molWeight 1.0079400000000001;
+        particleType 1;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 0;
+        omega 0.74; // unused by selected transport
+        noVibTemp 0;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 0 0 0 0 25473.659900017985 13.812773333781115 );
+        vibrationalList ( 0 0 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+O2
+{
+    specie
+    {
+        molWeight 31.998799999999999;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 15574334.037526408;
+        omega 0.74; // unused by selected transport
+        noVibTemp 1;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1 1 0 0 -1044.6858561634508 24.695529263909137 );
+        vibrationalList ( 1 2256 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+O
+{
+    specie
+    {
+        molWeight 15.9994;
+        particleType 1;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 0;
+        omega 0.74; // unused by selected transport
+        noVibTemp 0;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 0 0 0 0 29223.57497632306 19.387307585962574 );
+        vibrationalList ( 0 0 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+OH
+{
+    specie
+    {
+        molWeight 17.007339999999999;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 25267325.754644759;
+        omega 0.74; // unused by selected transport
+        noVibTemp 1;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1 1 0 0 3688.9909220657428 22.120906294938639 );
+        vibrationalList ( 1 5375 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+H2O
+{
+    specie
+    {
+        molWeight 18.015280000000001;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 27605510.433365453;
+        omega 0.74; // unused by selected transport
+        noVibTemp 3;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1.5 1 0 0 -30278.438868164714 22.735784620672948 );
+        vibrationalList ( 1 2294 1 5180 1 5400 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+HO2
+{
+    specie
+    {
+        molWeight 33.006740000000001;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 6233029.9811493047;
+        omega 0.74; // unused by selected transport
+        noVibTemp 3;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1.5 1 0 0 306.68781272854028 27.580898709609922 );
+        vibrationalList ( 1 1579.777010946 1 2002.777412784 1 4943.6373493720002 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+H2O2
+{
+    specie
+    {
+        molWeight 34.014679999999998;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 6187034.5392048378;
+        omega 0.74; // unused by selected transport
+        noVibTemp 6;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1.5 1 0 0 -17667.176975230675 28.238502259427733 );
+        vibrationalList ( 1 533.78622136700005 1 1261.807321129 1 1821.491526282 1 2017.1651815539999 1 5178.1579803229997 1 5191.106972216 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+
+N2
+{
+    specie
+    {
+        molWeight 28.013400000000001;
+        particleType 2;
+        charge 0;
+        diameter 3.617e-10; // unused in inviscid/no-diffusion cases
+        dissocEnergy 33728144.388042867;
+        omega 0.74; // unused by selected transport
+        noVibTemp 1;
+        noElecLevels 1;
+    }
+    thermodynamics
+    {
+        Tlow 200;
+        Thigh 10000;
+        decoupledCvCoeffs ( 1.5 1 1 0 0 -1043.4035479047689 23.055257997801494 );
+        vibrationalList ( 1 3371 );
+        electronicList (1 0);
+    }
+    transport
+    {
+        constant { mu 0; kappa 0; kappave 0; }
+    }
+}
+

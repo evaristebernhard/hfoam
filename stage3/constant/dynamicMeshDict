@@ -1,0 +1,25 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object dynamicMeshDict;
+}
+
+dynamicFvMesh dynamicMotionSolverFvMesh;
+solver solidBody;
+
+solidBodyCoeffs
+{
+    solidBodyMotionFunction oscillatingLinearMotion;
+
+    oscillatingLinearMotionCoeffs
+    {
+        // x、y、z 三个方向的位移幅值，单位 m。当前仅沿 y 平移 5 μm。
+        amplitude (0 5e-6 0);
+
+        // 角频率，单位 rad/s。当前周期为 10 μs。
+        omega 628318.5307179586;
+    }
+}
+

@@ -1,0 +1,18 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class volScalarField;
+ object Tv;
+}
+dimensions [0 0 0 1 0 0 0];
+// 振动温度，单位 K。NEQ 单独推进 Tv，EQ 的温度结果读取 Tt。
+internalField uniform 300;
+boundaryField
+{
+ inlet { type fixedValue; value uniform 300; }
+ outlet { type zeroGradient; }
+ wedge { type zeroGradient; }
+ top { type fixedValue; value uniform 300; }
+ frontAndBack { type empty; }
+}

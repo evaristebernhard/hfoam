@@ -1,0 +1,22 @@
+FoamFile { version 2.0; format ascii; class dictionary; object chemistryProperties; }
+
+chemistryType { chemistrySolver Euler2Implicit; chemistryThermo rho2; }
+chemistry on;
+initialChemicalTimeStep 1e-11;
+Euler2ImplicitCoeffs { cTauChem 0.05; equilibriumRateLimiter off; }
+modifiedTemperature off;
+
+chemistryVibrationCoupling
+{
+    model CVCVQCT;
+    computeSourceTerm true;
+    CVCVQCTCoeffs
+    {
+        // RRHO300 的标定参考态为 300 K、101325 Pa。
+        thermoModel             RRHO300;
+        // thermal 供 EQ 使用，nonequilibrium 供双温算例使用。
+        rateMode                thermal;
+        qctFit                  paperPiecewise;
+        sourceTermModel         nonPreferential;
+    }
+}

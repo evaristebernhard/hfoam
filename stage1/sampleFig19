@@ -1,0 +1,36 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object sampleFig19;
+}
+
+functions
+{
+    Fig19
+    {
+        type sets;
+        libs ("libsampling.so");
+        setFormat csv;
+        interpolationScheme cell;
+        fields (Tt);
+
+        // 长度单位 m。Fig. 19 的测线离壁 0.1 mm。
+        wallDistance 1e-4;
+        spanwiseMidpoint 5e-6;
+
+        sets
+        (
+            nearWall
+            {
+                type midPoint;
+                axis x;
+
+                // 两端略微越过 0–6 mm 的计算域，以穿过首尾单元。
+                start (-1e-6    $wallDistance $spanwiseMidpoint);
+                end   (0.006001 $wallDistance $spanwiseMidpoint);
+            }
+        );
+    }
+}

@@ -1,0 +1,18 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class volVectorField;
+ object U;
+}
+dimensions [0 1 -1 0 0 0 0];
+// 速度分量 (Ux Uy Uz)，单位 m/s。x 沿壁面，y 垂直壁面。
+internalField uniform (2399.0538929406812 -1557.9638145657259 0);
+boundaryField
+{
+ inlet { type fixedValue; value uniform (2399.0538929406812 -1557.9638145657259 0); }
+ outlet { type zeroGradient; }
+ wedge { type slip; }
+ top { type fixedValue; value uniform (2399.0538929406812 -1557.9638145657259 0); }
+ frontAndBack { type empty; }
+}

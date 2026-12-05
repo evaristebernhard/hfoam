@@ -1,0 +1,18 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class volScalarField;
+ object p;
+}
+dimensions [1 -1 -2 0 0 0 0];
+// 压力，单位 Pa。internalField 是初始值，inlet 和 top 是两处来流。
+internalField uniform 101325;
+boundaryField
+{
+ inlet { type fixedValue; value uniform 101325; }
+ outlet { type zeroGradient; }
+ wedge { type zeroGradient; }
+ top { type fixedValue; value uniform 101325; }
+ frontAndBack { type empty; }
+}

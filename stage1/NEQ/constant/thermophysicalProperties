@@ -1,0 +1,27 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class dictionary;
+ object thermophysicalProperties;
+}
+
+thermoType
+{
+    type heRho2Thermo;
+    mixture reacting2Mixture;
+    transport constant;
+    thermo decoupledEnergyModes;
+    energy sensible2InternalEnergy;
+    equationOfState perfect2Gas;
+    specie advancedSpecie;
+}
+// 单温和双温的区别见 stage1/README.md。
+hyLight                         no;
+downgradeToSingleTv             yes;
+downgradeToSingleTemperature    no;
+chemistryReader foam2ChemistryReader;
+foamChemistryFile "$FOAM_CASE/constant/hTCReactionsCVCVQCT";
+foamChemistryThermoFile "$FOAM_CASE/constant/thermoH2AirRRHO";
+twoTemperatureDictFile "$FOAM_CASE/constant/thermo2TModel";
+temperatureBounds { Tlow 200; Thigh 10000; }

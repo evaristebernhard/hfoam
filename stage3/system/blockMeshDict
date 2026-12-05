@@ -1,0 +1,36 @@
+FoamFile
+{
+ version 2.0;
+ format ascii;
+ class dictionary;
+ object blockMeshDict;
+}
+convertToMeters 1;
+// 顶点坐标以 m 为单位，x 沿壁面，y 垂直壁面。
+vertices
+(
+ (0 0 0)
+ (0.0060000000000000001 0 0)
+ (0.0060000000000000001 0.0030000000000000001 0)
+ (0 0.0030000000000000001 0)
+ (0 0 1.0000000000000001e-05)
+ (0.0060000000000000001 0 1.0000000000000001e-05)
+ (0.0060000000000000001 0.0030000000000000001 1.0000000000000001e-05)
+ (0 0.0030000000000000001 1.0000000000000001e-05)
+);
+// (94 47 1) 是 x、y、z 三个方向的单元数。
+blocks
+(
+ hex (0 1 2 3 4 5 6 7) (94 47 1) simpleGrading (1 1 1)
+);
+edges ();
+// 这些边界名称与 0/ 下各场的 boundaryField 对应。
+boundary
+(
+ inlet { type patch; faces ((0 4 7 3)); }
+ outlet { type patch; faces ((1 2 6 5)); }
+ wedge { type wall; faces ((0 1 5 4)); }
+ top { type patch; faces ((3 7 6 2)); }
+ frontAndBack { type empty; faces ((0 3 2 1)(4 5 6 7)); }
+);
+mergePatchPairs ();
